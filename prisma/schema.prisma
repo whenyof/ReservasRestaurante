@@ -1,0 +1,61 @@
+// Esquema de base de datos — La Brasería de Martín
+//
+// Para activar:
+//   1. Rellena DATABASE_URL en .env.local
+//   2. npm install prisma @prisma/client
+//   3. npx prisma migrate dev --name init
+//   4. npx prisma db seed   (opcional — carga mesas iniciales)
+//
+// Para ver y editar datos en el navegador:
+//   npx prisma studio
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Mesas del restaurante ────────────────────────────────────────────────────
+model Mesa {
+  id        String   @id               // "m1", "m2"…
+  numero    Int      @unique
+  zona      String                     // Ventana | Centro | Barra | Interior | Privado | Terraza
+  capacidad Int
+  forma     String                     // circular | rectangular
+  x         Float                      // posición % en el mapa
+  y         Float
+  bloqueada Boolean  @default(false)
+
+  reservas  Reserva[]
+
+  @@map("mesas")
+}
+
+// ── Reservas ─────────────────────────────────────────────────────────────────
+model Reserva {
+  id        String   @id @default(cuid())
+  numero    String   @unique            // #RG-001
+  nombre    String
+  email     String
+  telefono  String
+  fecha     String                      // YYYY-MM-DD (más fácil de filtrar que DateTime)
+  hora      String                      // HH:MM
+  personas  Int
+  duracion  Int      @default(90)       // minutos
+  zona      String                      // preferencia de zona o "Sin preferencia"
+  notas     String   @default("")
+  estado    String   @default("pendiente")
+                                        // pendiente | confirmada | completada | cancelada | no-show
+  creadaEn  DateTime @default(now())
+
+  mesaId    String?
+  mesa      Mesa?    @relation(fields: [mesaId], references: [id])
+
+  @@index([fecha])
+  @@index([estado])
+  @@index([email])
+  @@map("reservas")
+}

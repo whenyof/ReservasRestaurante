@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --dorado: #D4A853;
+  --dorado-dark: #B8912F;
+  --dorado-light: #E8C47A;
+  --fondo: #0C0A09;
+  --stone-950: #0C0A09;
+}
+
+@theme inline {
+  --color-dorado: #D4A853;
+  --color-dorado-dark: #B8912F;
+  --color-dorado-light: #E8C47A;
+  --color-fondo: #0C0A09;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0C0A09;
+  color: #E7E5E4;
+  font-family: 'Georgia', serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #D4A853;
+  color: #0C0A09;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1C1917;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #44403C;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A853;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes drawCheck {
+  from { stroke-dashoffset: 50; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes growCircle {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeInUp { animation: fadeInUp 0.6s ease forwards; }
+.animate-fadeIn { animation: fadeIn 0.4s ease forwards; }
+.animate-scaleIn { animation: scaleIn 0.3s ease forwards; }
+.animate-slideInRight { animation: slideInRight 0.3s ease forwards; }
+.animate-growCircle { animation: growCircle 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+.font-serif { font-family: 'Georgia', 'Times New Roman', serif; }
+.font-sans { font-family: 'Inter', 'Helvetica Neue', sans-serif; }
+
+input, textarea, select {
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+}
